@@ -12,9 +12,9 @@
 .board button:disabled{opacity:1}.cell:disabled:not(.x):not(.o){opacity:.8}.cell.win:disabled{opacity:1}
 .mem:disabled:not(.matched):not(.revealed){opacity:.8}.mem.matched{opacity:1!important}
 .puzzle .tile:disabled:not(.empty){opacity:1;filter:saturate(.6) brightness(.72)}.puzzle .tile:enabled{filter:none}.puzzle .tile.hint:enabled{filter:none}
-.game-options{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%}.game-options label{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
+.game-options{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;width:100%}.game-options .choice-field{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--muted)}
 .snake-wrap{width:min(100%,350px);display:flex;align-items:center;flex-direction:column;gap:9px}.snake-wrap .snake-canvas{width:100%}.snake-wrap .status{font-size:14px;min-height:23px}.snake-wrap .actions{width:100%;flex-wrap:nowrap}.snake-wrap .actions button{flex:1;padding:8px 10px;font-size:14px;white-space:nowrap}.snake-wrap .pad{width:100%;grid-template-columns:repeat(4,1fr);gap:7px}.snake-wrap .pad button{grid-row:1;grid-column:auto;height:52px;font-size:26px;user-select:none}.snake-wrap .pad button:active{background:#46685a;color:white;transform:scale(.96)}.snake-wrap .pad button:focus-visible{outline-offset:1px}
-.snake-meta{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}.snake-meta .stat{min-width:70px;padding:3px 12px}.snake-meta .stat strong{font-size:21px}.snake-meta .choice{padding:6px 8px}.snake-meta label{font-size:13px;color:var(--muted)}
+.snake-meta{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}.snake-meta .stat{min-width:70px;padding:3px 12px}.snake-meta .stat strong{font-size:21px}.snake-meta .choice{padding:6px 8px}.snake-meta .choice-field{font-size:13px;color:var(--muted)}
 .stage[data-active=snake]{justify-content:flex-start;gap:9px;padding:12px}.stage[data-active=snake] .status{margin:0}.stage[data-active=snake] .snake-wrap{width:min(100%,350px,max(180px,calc(100svh - 330px)))}
 .stage[data-active=snake] .snake-wrap .pad,.stage[data-active=snake] .snake-wrap .actions,.stage[data-active=snake] .snake-meta{width:100%}
 .puzzle-target{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}.target-grid{display:grid;grid-template-columns:repeat(3,22px);gap:2px;direction:ltr}.target-grid span{display:grid;place-items:center;height:22px;background:#1a5464;border-radius:3px;color:#f2f7fa;font-size:12px}.target-grid span:last-child{border:1px dashed #56616e;background:#0b0d12}.puzzle .tile.correct:disabled:not(.empty){filter:saturate(.5) brightness(.88)}
@@ -22,6 +22,31 @@
 .game-summary{text-align:center;margin:0;color:var(--muted);font-size:15px}.stage[data-active=memory] .memory{width:min(100%,350px)}.stage[data-active=memory] .mem{padding:0}
 @media(max-width:750px){.top{padding:10px 0}.game-head{padding:9px 0}.game-head .back{padding:8px 12px}.stage{padding:12px;gap:12px;min-height:initial}.game-layout{gap:10px}.stage[data-active=snake] .snake-wrap{width:min(100%,350px,max(180px,calc(100svh - 330px)))}.stage[data-active=snake] .snake-wrap .pad button{height:48px}.stage[data-active=snake] .snake-wrap .actions button{min-height:42px}.stat{padding:6px 12px;min-width:80px}.game-options .choice{padding:7px 9px}.game-head h1{font-size:23px}.puzzle .tile{font-size:clamp(24px,8vw,34px)}.status{font-size:15px}.quiz-card h2{font-size:20px}.reflex-area{font-size:20px}.board{width:min(100%,340px)} }
 @media(max-width:360px){.wrap{padding:0 10px}.brand{gap:7px}.wallet-pill{font-size:12px;padding:6px 8px}.stage[data-active=snake] .snake-wrap .actions button{font-size:12px;padding:6px}.play-label{font-size:12px}.play-label b{padding:4px 7px}.card-body{padding:9px}.puzzle-target{gap:7px}.stage{padding:10px}}
+
+
+/* Themed control, including its opened menu; no platform-native option popup. */
+.choice-field{display:flex;align-items:center;gap:7px;min-width:0;max-width:100%}
+.choice-caption{white-space:nowrap}
+.choice-trigger{font:inherit;color:var(--text);background:#0d1017;border:1px solid #393d48;border-radius:10px;display:inline-flex;align-items:center;justify-content:space-between;text-align:right;gap:10px;min-height:44px;padding:8px 12px;max-width:100%;white-space:nowrap;touch-action:manipulation}
+.choice-trigger[aria-expanded="true"],.choice-trigger:focus-visible{border-color:var(--gold);outline-color:var(--gold)}
+.choice-arrow{width:8px;height:8px;flex:none;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:-4px 2px 0}
+.snake-meta .choice-trigger{padding:6px 9px;min-height:40px;font-size:14px}
+.choice-trigger .choice-value{overflow:hidden;text-overflow:ellipsis}
+#rmxChooser{color-scheme:dark;color:var(--text);background:var(--panel);border:1px solid #6c5630;border-radius:19px;width:min(calc(100% - 28px),390px);max-width:none;max-height:calc(100% - 32px);padding:0;box-shadow:0 18px 65px #000c;margin:auto;overflow:auto;direction:rtl}
+#rmxChooser:not([open]){display:none!important}
+#rmxChooser::backdrop{background:rgba(0,0,0,.68)}
+.chooser-inner{padding:16px}
+.chooser-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 13px;gap:10px}
+.chooser-head h2{font-size:19px;margin:0;color:var(--gold)}
+.chooser-close{display:grid;place-items:center;background:#202630;color:var(--text);border:1px solid var(--line);border-radius:9px;width:40px;height:40px;font-size:23px;line-height:1;padding:0}
+.chooser-list{display:grid;gap:8px}
+.chooser-option{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:right;width:100%;min-height:56px;padding:12px 15px;background:#0d1017;color:var(--text);border:1px solid #343b48;border-radius:11px;font:inherit;font-weight:600}
+.chooser-option[aria-pressed="true"]{background:#292316;border-color:var(--gold);color:var(--gold)}
+.chooser-option:active{background:#34302a}.chooser-option:focus-visible,.chooser-close:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chooser-dot{width:19px;height:19px;border:2px solid #747d8c;border-radius:50%;flex:none;display:grid;place-items:center}
+.chooser-option[aria-pressed="true"] .chooser-dot{border-color:var(--gold)}
+.chooser-option[aria-pressed="true"] .chooser-dot::after{content:"";width:9px;height:9px;background:var(--gold);border-radius:50%}
+@media(max-width:360px){.choice-field{gap:5px}.choice-trigger{padding:7px 9px;font-size:13px;gap:7px}.chooser-inner{padding:12px}.chooser-option{padding:10px 12px}.snake-meta .choice-trigger{font-size:13px}}
 
 </style>
 </head>
@@ -43,12 +68,59 @@
 <div class="game-head"><h1 id="gameTitle"></h1><button class="back" id="back">كل الألعاب</button></div>
 <div class="game-layout"><section id="stage" class="stage" aria-label="منطقة اللعب"></section></div>
 </section>
-</main><footer class="footer"><span>© 2026 RMX Games · v3.1</span><span>ألعاب تعمل مباشرة على هاتفك</span></footer></div>
+</main><footer class="footer"><span>© 2026 RMX Games · v3.2</span><span>ألعاب تعمل مباشرة على هاتفك</span></footer></div>
+<dialog id="rmxChooser" aria-labelledby="chooserTitle"><div class="chooser-inner"><div class="chooser-head"><h2 id="chooserTitle"></h2><button type="button" id="chooserClose" class="chooser-close" aria-label="إغلاق القائمة">×</button></div><div class="chooser-list" id="chooserList"></div></div></dialog>
 <script>
 'use strict';
 document.querySelector('.hero-logo').src=document.querySelector('.logo').src;
 const $=s=>document.querySelector(s),stage=$('#stage'), home=$('#home'), panel=$('#game');
 const names={xo:'إكس أو',snake:'الثعبان',memory:'الذاكرة',quiz:'تحدي الأسئلة',puzzle:'الألغاز',reflex:'سرعة الاستجابة'};
+// One reusable choice dialog for all mode / difficulty controls.
+const chooser=$('#rmxChooser'),chooserList=$('#chooserList');let activeChoice=null,returnFocus=null;
+function finishChooser(){const trigger=returnFocus;activeChoice=null;returnFocus=null;if(trigger){trigger.setAttribute('aria-expanded','false');if(trigger.isConnected)trigger.focus({preventScroll:true})}}
+function dismissChooser(){if(chooser.open)chooser.close();finishChooser()}
+function openChooser(select,trigger,caption){
+ if(chooser.open)dismissChooser();
+ activeChoice=select;returnFocus=trigger;trigger.setAttribute('aria-expanded','true');
+ $('#chooserTitle').textContent='اختر '+caption;chooserList.replaceChildren();
+ const options=Array.from(select.options);let selectedButton=null;
+ options.forEach(option=>{
+  const b=document.createElement('button');b.type='button';b.className='chooser-option';
+  const selected=option.value===select.value;b.setAttribute('aria-pressed',String(selected));
+  const label=document.createElement('span');label.textContent=option.textContent;
+  const mark=document.createElement('span');mark.className='chooser-dot';mark.setAttribute('aria-hidden','true');b.append(label,mark);
+  b.onclick=()=>{
+   if(activeChoice!==select||!chooser.open)return;
+   if(select.value!==option.value){select.value=option.value;select.dispatchEvent(new Event('change',{bubbles:true}))}
+   dismissChooser();
+  };
+  chooserList.append(b);if(selected)selectedButton=b;
+ });
+ // Pause a running Snake round while its settings are being read.
+ if(current==='snake'){const pause=$('#spause');if(pause&&!pause.disabled&&pause.textContent==='إيقاف مؤقت')pause.click()}
+ chooser.showModal();(selectedButton||chooserList.firstElementChild||$('#chooserClose')).focus();
+}
+$('#chooserClose').onclick=dismissChooser;
+chooser.addEventListener('click',e=>{if(e.target===chooser)dismissChooser()});
+chooser.addEventListener('close',()=>{if(!chooser.open)finishChooser()});
+chooser.addEventListener('keydown',e=>{
+ const buttons=Array.from(chooserList.children);if(!buttons.length)return;
+ const at=buttons.indexOf(document.activeElement);let next=-1;
+ if(e.key==='ArrowDown')next=at<0?0:(at+1)%buttons.length;
+ else if(e.key==='ArrowUp')next=at<0?buttons.length-1:(at-1+buttons.length)%buttons.length;
+ else if(e.key==='Home')next=0;else if(e.key==='End')next=buttons.length-1;
+ if(next>=0){e.preventDefault();e.stopPropagation();buttons[next].focus()}
+});
+function mountChoices(){
+ stage.querySelectorAll('select.choice').forEach(select=>{
+  const field=select.parentElement,caption=field.querySelector('.choice-caption').textContent;
+  const trigger=document.createElement('button');trigger.type='button';trigger.className='choice-trigger';trigger.setAttribute('aria-haspopup','dialog');trigger.setAttribute('aria-controls','rmxChooser');trigger.setAttribute('aria-expanded','false');
+  const value=document.createElement('span');value.className='choice-value';
+  const arrow=document.createElement('span');arrow.className='choice-arrow';arrow.setAttribute('aria-hidden','true');trigger.append(value,arrow);
+  function sync(){const option=Array.from(select.options).find(o=>o.value===select.value);value.textContent=option?.textContent||'';trigger.setAttribute('aria-label',caption+': '+value.textContent)}
+  sync();select.addEventListener('change',sync);trigger.onclick=()=>openChooser(select,trigger,caption);field.append(trigger);
+ });
+}
 let current='',cleanup=()=>{},scores={},puzzleLevel='easy',memoryLevel='medium',snakeLevel='easy';
 const walletKey='rmx-puzzle-wallet-v1';
 const difficultyNames={easy:'سهل',medium:'متوسط',hard:'صعب'};
@@ -62,12 +134,12 @@ updateWallet();
 
 try{const v=JSON.parse(localStorage.getItem('rmx-game-records-v1')||'{}');if(v&&typeof v==='object')scores=v}catch(e){}
 function rec(key,value,lower=false){if(!Number.isFinite(value))return;const old=scores[key];if(!Number.isFinite(old)||(lower?value<old:value>old)){scores[key]=value;try{localStorage.setItem('rmx-game-records-v1',JSON.stringify(scores))}catch(e){}}}
-function openGame(key){if(!Object.prototype.hasOwnProperty.call(names,key))return;cleanup();cleanup=()=>{};current=key;stage.dataset.active=key;home.hidden=true;panel.hidden=false;$('#gameTitle').textContent=names[key];stage.innerHTML='';({xo:xoGame,snake:snakeGame,memory:memoryGame,quiz:quizGame,puzzle:puzzleGame,reflex:reflexGame}[key])();window.scrollTo(0,0)}
-function goHome(){cleanup();cleanup=()=>{};current='';delete stage.dataset.active;stage.innerHTML='';panel.hidden=true;home.hidden=false;window.scrollTo(0,0)}
+function openGame(key){if(!Object.prototype.hasOwnProperty.call(names,key))return;dismissChooser();cleanup();cleanup=()=>{};current=key;stage.dataset.active=key;home.hidden=true;panel.hidden=false;$('#gameTitle').textContent=names[key];stage.innerHTML='';({xo:xoGame,snake:snakeGame,memory:memoryGame,quiz:quizGame,puzzle:puzzleGame,reflex:reflexGame}[key])();mountChoices();window.scrollTo(0,0)}
+function goHome(){dismissChooser();cleanup();cleanup=()=>{};current='';delete stage.dataset.active;stage.innerHTML='';panel.hidden=true;home.hidden=false;window.scrollTo(0,0)}
 document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>openGame(b.dataset.game)));$('#back').addEventListener('click',goHome);
 function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function xoGame(){
- stage.innerHTML='<div class="game-options"><label>اللعب <select class="choice" id="mode"><option value="bot">ضد الكمبيوتر</option><option value="human">لاعبان</option></select></label><label id="xdiffLabel">الصعوبة <select class="choice" id="xdiff"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label></div><p class="status" id="xstatus" aria-live="polite"></p><div class="board xo" id="xboard"></div><button class="action" id="xreset">جولة جديدة</button>';
+ stage.innerHTML='<div class="game-options"><div class="choice-field"><span class="choice-caption">اللعب</span><select hidden tabindex="-1" aria-hidden="true" class="choice" id="mode"><option value="bot">ضد الكمبيوتر</option><option value="human">لاعبان</option></select></div><div class="choice-field" id="xdiffLabel"><span class="choice-caption">الصعوبة</span><select hidden tabindex="-1" aria-hidden="true" class="choice" id="xdiff"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></div></div><p class="status" id="xstatus" aria-live="polite"></p><div class="board xo" id="xboard"></div><button class="action" id="xreset">جولة جديدة</button>';
  let board=Array(9).fill(''),turn='X',over=false,timer=0;const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]],mode=$('#mode'),diff=$('#xdiff'),grid=$('#xboard'),stat=$('#xstatus');
  for(let i=0;i<9;i++){const b=document.createElement('button');b.className='cell';b.addEventListener('click',()=>move(i));grid.append(b)}
  function line(){return wins.find(w=>board[w[0]]&&w.every(i=>board[i]===board[w[0]]))}
@@ -80,7 +152,7 @@ function xoGame(){
  function reset(){clearTimeout(timer);board=Array(9).fill('');turn='X';over=false;$('#xdiffLabel').hidden=mode.value==='human';stat.textContent=mode.value==='bot'?'دورك — X':'دور اللاعب X';draw()}mode.onchange=reset;diff.onchange=reset;$('#xreset').onclick=reset;reset();cleanup=()=>clearTimeout(timer)
 }
 function snakeGame(){
- stage.innerHTML='<div class="snake-wrap"><div class="snake-meta"><label>السرعة <select class="choice" id="sdiff"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label><div class="stat"><small>النتيجة</small><strong id="sscore">0</strong></div></div><canvas id="snakeCanvas" class="snake-canvas" width="330" height="330" aria-label="لوحة الثعبان"></canvas><div class="pad" aria-label="اتجاه الحركة"><button data-dir="-1,0" aria-label="يسار">←</button><button data-dir="0,-1" aria-label="أعلى">↑</button><button data-dir="0,1" aria-label="أسفل">↓</button><button data-dir="1,0" aria-label="يمين">→</button></div><p class="status" id="sstatus" aria-live="polite">اضغط بدء اللعب</p><div class="actions"><button class="action" id="sstart">بدء اللعب</button><button class="action secondary" id="spause" disabled>إيقاف مؤقت</button></div></div>';
+ stage.innerHTML='<div class="snake-wrap"><div class="snake-meta"><div class="choice-field"><span class="choice-caption">السرعة</span><select hidden tabindex="-1" aria-hidden="true" class="choice" id="sdiff"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></div><div class="stat"><small>النتيجة</small><strong id="sscore">0</strong></div></div><canvas id="snakeCanvas" class="snake-canvas" width="330" height="330" aria-label="لوحة الثعبان"></canvas><div class="pad" aria-label="اتجاه الحركة"><button data-dir="-1,0" aria-label="يسار">←</button><button data-dir="0,-1" aria-label="أعلى">↑</button><button data-dir="0,1" aria-label="أسفل">↓</button><button data-dir="1,0" aria-label="يمين">→</button></div><p class="status" id="sstatus" aria-live="polite">اضغط بدء اللعب</p><div class="actions"><button class="action" id="sstart">بدء اللعب</button><button class="action secondary" id="spause" disabled>إيقاف مؤقت</button></div></div>';
  const c=$('#snakeCanvas'),ctx=c.getContext('2d'),N=15,S=c.width/N,status=$('#sstatus'),pause=$('#spause'),startBtn=$('#sstart'),diff=$('#sdiff');diff.value=snakeLevel;
  let snake,food,dir,next,score=0,loop=0,state='idle',swipe=null,queued=false;
  function record(){rec(snakeLevel==='medium'?'snake':'snake_'+snakeLevel,score)}
@@ -93,13 +165,13 @@ function snakeGame(){
  function prep(){clearTimeout(loop);snake=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];dir={x:1,y:0};next=dir;food=placeFood();score=0;queued=false;$('#sscore').textContent='0';state='idle';pause.disabled=true;pause.textContent='إيقاف مؤقت';status.textContent='اضغط بدء اللعب';startBtn.textContent='بدء اللعب';draw()}
  function arm(){prep();state='ready';status.textContent='اختر أي سهم لتبدأ الحركة';startBtn.textContent='إعادة اللعب'}
  function change(x,y){if(state==='idle'||state==='ended')return;if(state==='paused')return;if(state==='ready'){dir={x,y};next=dir;snake=[{x:7,y:7},{x:7-x,y:7-y},{x:7-2*x,y:7-2*y}];if(snake.some(p=>p.x===food.x&&p.y===food.y))food=placeFood();state='running';pause.disabled=false;status.textContent='اجمع الطعام!';draw();schedule();return}if(queued||x===-dir.x&&y===-dir.y)return;next={x,y};queued=true}
- function key(e){const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&e.target.tagName!=='SELECT'){e.preventDefault();change(...d)}}document.addEventListener('keydown',key);
+ function key(e){const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(d&&!chooser.open&&e.target.tagName!=='SELECT'){e.preventDefault();change(...d)}}document.addEventListener('keydown',key);
  stage.querySelectorAll('[data-dir]').forEach(b=>{const act=()=>change(...b.dataset.dir.split(',').map(Number));b.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();act()});b.addEventListener('click',e=>{if(e.detail===0)act()})});c.addEventListener('pointerdown',e=>{swipe={x:e.clientX,y:e.clientY};try{c.setPointerCapture(e.pointerId)}catch{}});c.addEventListener('pointerup',e=>{if(!swipe)return;let x=e.clientX-swipe.x,y=e.clientY-swipe.y;swipe=null;if(Math.max(Math.abs(x),Math.abs(y))<12)return;Math.abs(x)>Math.abs(y)?change(Math.sign(x),0):change(0,Math.sign(y))});c.addEventListener('pointercancel',()=>swipe=null);
  function setPaused(){if(state!=='running')return;state='paused';clearTimeout(loop);pause.textContent='استمرار';status.textContent='اللعبة متوقفة مؤقتًا'}
  startBtn.onclick=arm;pause.onclick=()=>{if(state==='running')setPaused();else if(state==='paused'){state='running';pause.textContent='إيقاف مؤقت';status.textContent='اجمع الطعام!';schedule()}};diff.onchange=()=>{snakeLevel=diff.value;prep()};function onHide(){if(document.hidden)setPaused()}document.addEventListener('visibilitychange',onHide);prep();cleanup=()=>{clearTimeout(loop);document.removeEventListener('keydown',key);document.removeEventListener('visibilitychange',onHide)}
 }
 function memoryGame(){
- stage.innerHTML='<div class="game-options"><label>الصعوبة <select class="choice" id="mdiff"><option value="easy">سهل (4 أزواج)</option><option value="medium">متوسط (6 أزواج)</option><option value="hard">صعب (8 أزواج)</option></select></label></div><div class="stats"><div class="stat"><small>المحاولات</small><strong id="mmoves">0</strong></div><div class="stat"><small>الأزواج</small><strong id="mpairs">0</strong></div></div><div class="board memory" id="mboard"></div><p class="status" id="mstatus" aria-live="polite">اختر بطاقتين</p><button class="action" id="mreset">جولة جديدة</button>';
+ stage.innerHTML='<div class="game-options"><div class="choice-field"><span class="choice-caption">الصعوبة</span><select hidden tabindex="-1" aria-hidden="true" class="choice" id="mdiff"><option value="easy">سهل (4 أزواج)</option><option value="medium">متوسط (6 أزواج)</option><option value="hard">صعب (8 أزواج)</option></select></div></div><div class="stats"><div class="stat"><small>المحاولات</small><strong id="mmoves">0</strong></div><div class="stat"><small>الأزواج</small><strong id="mpairs">0</strong></div></div><div class="board memory" id="mboard"></div><p class="status" id="mstatus" aria-live="polite">اختر بطاقتين</p><button class="action" id="mreset">جولة جديدة</button>';
  let cards,first,second,matched,moves,locked,timeout,pairs;const grid=$('#mboard'),diff=$('#mdiff');diff.value=memoryLevel;
  function paint(){[...grid.children].forEach((b,i)=>{let v=matched.has(i)||first===i||second===i;b.textContent=v?cards[i]:'؟';b.className='mem'+(matched.has(i)?' matched':v?' revealed':'');b.disabled=matched.has(i)||locked||first===i;b.setAttribute('aria-label',v?'بطاقة '+cards[i]:'بطاقة مخفية '+(i+1))})}
  function flip(i){if(locked||matched.has(i)||first===i)return;if(first===null){first=i;$('#mstatus').textContent='اختر البطاقة الثانية';paint();return}moves++;$('#mmoves').textContent=moves;second=i;if(cards[i]===cards[first]){matched.add(i);matched.add(first);first=second=null;$('#mpairs').textContent=matched.size/2+' / '+pairs;if(matched.size===cards.length){$('#mstatus').textContent='أحسنت! أكملت جميع الأزواج 🎉';rec(memoryLevel==='medium'?'memory':'memory_'+memoryLevel,moves,true)}else $('#mstatus').textContent='زوج صحيح! اختر بطاقتين.';paint()}else{locked=true;$('#mstatus').textContent='غير متطابقتين. تذكّر مكانهما!';paint();timeout=setTimeout(()=>{first=second=null;locked=false;$('#mstatus').textContent='اختر بطاقتين';paint()},memoryLevel==='easy'?1100:850)}}
@@ -148,7 +220,7 @@ function puzzleHint(a){
   return -1;
 }
 function puzzleGame(){
-  stage.innerHTML='<div class="puzzle-tools"><label>المستوى <select class="choice" id="plevel"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></label><button class="action secondary" id="phint">💡 مساعدة (10 نقاط)</button></div><div class="stats"><div class="stat"><small>المرحلة</small><strong id="pstage">1</strong></div><div class="stat"><small>الحركات</small><strong id="pmoves">0</strong></div></div><div class="puzzle-meter"><span id="preward"></span><div class="progress"><span id="pprogress"></span></div></div><div class="board puzzle" id="pboard"></div><div class="puzzle-target"><span>رتّب اللوحة بهذا الشكل:</span><div class="target-grid" aria-label="ترتيب الهدف من 1 إلى 8 ثم فراغ"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span></span></div></div><p class="status" id="pstatus" aria-live="polite">رتّب الأرقام</p><div class="actions"><button class="action" id="pnext" hidden>المرحلة التالية</button><button class="action secondary" id="preset">إعادة المرحلة</button></div>';
+  stage.innerHTML='<div class="puzzle-tools"><div class="choice-field"><span class="choice-caption">المستوى</span><select hidden tabindex="-1" aria-hidden="true" class="choice" id="plevel"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select></div><button class="action secondary" id="phint">💡 مساعدة (10 نقاط)</button></div><div class="stats"><div class="stat"><small>المرحلة</small><strong id="pstage">1</strong></div><div class="stat"><small>الحركات</small><strong id="pmoves">0</strong></div></div><div class="puzzle-meter"><span id="preward"></span><div class="progress"><span id="pprogress"></span></div></div><div class="board puzzle" id="pboard"></div><div class="puzzle-target"><span>رتّب اللوحة بهذا الشكل:</span><div class="target-grid" aria-label="ترتيب الهدف من 1 إلى 8 ثم فراغ"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span></span></div></div><p class="status" id="pstatus" aria-live="polite">رتّب الأرقام</p><div class="actions"><button class="action" id="pnext" hidden>المرحلة التالية</button><button class="action secondary" id="preset">إعادة المرحلة</button></div>';
   let a,moves,finished,stageNumber,hinted=-1,initial,paidHints=new Map();
   const grid=$('#pboard'),level=$('#plevel'),hint=$('#phint');
   level.value=puzzleLevel;
