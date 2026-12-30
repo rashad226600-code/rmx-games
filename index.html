@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WigI5ilG368Lk7cA3IVdZCqgJ4adZemOyp/bsB4l7c0=' 'sha256-fz6HQT8dO/2lPjxq+jEpdLp5CoTvtwdEg93/QX1md4o='; media-src data:; style-src 'unsafe-inline'; img-src data:; connect-src https://tdnwrmxpozmzawzkowco.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'; font-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WigI5ilG368Lk7cA3IVdZCqgJ4adZemOyp/bsB4l7c0=' 'sha256-UO/nEx7I0fmtJqzX7mnLQweCJbZrjueorbScfco9h7U=' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; media-src data:; style-src 'unsafe-inline'; img-src data:; connect-src https://tdnwrmxpozmzawzkowco.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'; font-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
@@ -611,7 +611,7 @@ body[data-rmx-board-theme=emerald] #game .xo .cell.o{color:#e9d67f;text-shadow:0
 <div class="game-head"><h1 id="gameTitle"></h1><button class="back" id="back">كل الألعاب</button></div>
 <div class="rmx-game-bar"><div class="rmx-mini-player" id="rmxGamePlayer"><strong>ضيف RMX</strong></div><div class="rmx-game-record"><small id="rmxTrainingLabel">أفضل تدريب</small><strong id="rmxTrainingRecord">—</strong></div><div class="wallet-pill" aria-label="نقاط التدريب المحلية">🎮 <strong id="walletBalance">0</strong> تدريب</div></div><div class="game-layout"><section id="stage" class="stage" aria-label="منطقة اللعب"></section></div>
 </section>
-</main><footer class="rmx-royal-footer">© 2026 RMX Games · 3.9.7 Royal Edition</footer></div>
+</main><footer class="rmx-royal-footer">© 2026 RMX Games · 3.9.8 Royal Edition</footer></div>
 <dialog id="rmxHeartDialog" dir="rtl" aria-labelledby="rmxHeartTitle"><h2 id="rmxHeartTitle">المحاولات اليومية</h2><div class="rmx-heart-modal-count"><span class="rmx-heart-symbol" aria-hidden="true">♥</span><strong id="rmxHeartModalCount">— / 5</strong></div><p id="rmxHeartModalLabel">تتجدد المحاولات خلال</p><strong id="rmxHeartTimer" dir="ltr">—</strong><p class="rmx-heart-explain">للحسابات المسجّلة: خمس محاولات مشتركة لجميع الألعاب والتحديات اليومية. تتجدد بالكامل بعد 24 ساعة من أول خسارة. تدريب الضيف مجاني دون مكافآت الحساب.</p><button type="button" id="rmxHeartClose" class="action secondary rmx-btn">إغلاق</button></dialog><dialog id="rmxPurchaseConfirm" aria-labelledby="rmxPurchaseTitle" dir="rtl"><h2 id="rmxPurchaseTitle">تأكيد عملية الشراء</h2><div id="rmxPurchaseContent"></div></dialog><dialog id="rmxChooser" aria-labelledby="chooserTitle"><div class="chooser-inner"><div class="chooser-head"><h2 id="chooserTitle"></h2><button type="button" id="chooserClose" class="chooser-close" aria-label="إغلاق القائمة">×</button></div><div class="chooser-list" id="chooserList"></div></div></dialog>
 <dialog id="rmxAccountDialog" aria-labelledby="rmxTitle"><div class="rmx-modal-head"><h2 id="rmxTitle"></h2><div class="rmx-store-head-brand" aria-hidden="true">RMX<small>GAMES</small></div><div class="rmx-store-head-balance"><span class="rmx-token" aria-hidden="true">★</span><strong id="rmxStoreBalance">ضيف</strong></div><button type="button" aria-label="إغلاق" id="rmxClose">×</button></div><div id="rmxContent"></div><p id="rmxBusy" class="rmx-muted" hidden>جارٍ الاتصال…</p><p id="rmxNote" role="status" aria-live="polite"></p><nav class="rmx-bottom-nav" id="rmxStoreNav" aria-label="التنقل في المتجر"><button type="button" id="rmxStoreHome"><span class="rmx-nav-icon" aria-hidden="true">⌂</span><span>الرئيسية</span></button><button type="button" id="rmxStoreShop" class="active" aria-current="page"><span class="rmx-nav-icon rmx-cart-icon" aria-hidden="true">🛒</span><span>المتجر</span></button><button type="button" id="rmxStoreOwned"><span class="rmx-nav-icon rmx-vault-icon" aria-hidden="true"></span><span>خزانتي</span></button><button type="button" id="rmxStoreAccount"><span class="rmx-nav-icon" aria-hidden="true">♙</span><span>حسابي</span></button></nav></dialog>
 <dialog id="rmxSoundDialog" aria-labelledby="rmxSoundTitle"><div class="game-head"><h2 id="rmxSoundTitle">إعدادات الصوت</h2><button class="back" id="rmxSoundClose" aria-label="إغلاق">×</button></div><label class="rmx-sound-row">موسيقى الألعاب<input type="checkbox" id="rmxMusicEnabled"></label><label class="rmx-sound-volume">مستوى الموسيقى<input type="range" id="rmxMusicVolume" min="0" max="100"></label><label class="rmx-sound-row">المؤثرات الصوتية<input type="checkbox" id="rmxEffectsEnabled"></label><label class="rmx-sound-volume">مستوى المؤثرات<input type="range" id="rmxEffectsVolume" min="0" max="100"></label><p id="rmxSoundStatus" role="status" class="status"></p></dialog>
@@ -1340,6 +1340,54 @@ function detail(){
  }else add(item.unlock_method==='gift'?'هذا الوسام يمنحه المالك فقط.':item.unlock_method==='owner'?'هذا المظهر خاص بحساب المالك الموثّق.':'مقفل حاليًا؛ سيُفتح عند تجهيز شروط الإنجازات والبطولات.','rmx-muted');
 }
 
+// Public widget key only. Supabase Auth validates the single-use token on its server.
+const rmxTurnstileKey='0x4AAAAAAHKBQzbKYezkWU3q';
+let rmxTurnstileLoad=null;
+function loadRmxTurnstile(){
+ if(window.turnstile?.render)return Promise.resolve(window.turnstile);
+ if(rmxTurnstileLoad)return rmxTurnstileLoad;
+ const loading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+  script.async=true;script.referrerPolicy='no-referrer';
+  let settled=false;
+  const finish=(ok)=>{if(settled)return;settled=true;clearTimeout(timer);if(ok&&window.turnstile?.render)resolve(window.turnstile);else{script.remove();reject(new Error('CAPTCHA_LOAD'))}};
+  const timer=setTimeout(()=>finish(false),20000);
+  script.onload=()=>finish(true);script.onerror=()=>finish(false);
+  document.head.append(script);
+ });
+ rmxTurnstileLoad=loading;loading.catch(()=>{if(rmxTurnstileLoad===loading)rmxTurnstileLoad=null});return loading;
+}
+function createRmxCaptcha(root,action){
+ const shell=document.createElement('div'),host=document.createElement('div'),label=document.createElement('p'),retry=document.createElement('button');
+ shell.className='rmx-captcha';shell.style.margin='12px 0';host.style.maxWidth='100%';host.style.display='flex';host.style.justifyContent='center';host.dir='ltr';
+ label.setAttribute('role','status');label.setAttribute('aria-live','polite');label.style.fontSize='13px';
+ retry.type='button';retry.textContent='إعادة محاولة التحقق';retry.className='action secondary rmx-btn';retry.style.display='none';
+ shell.append(host,label,retry);root.append(shell);
+ let active=true,epoch=0,api=null,widget=null,value=null,issued=0;
+ const clear=()=>{value=null;issued=0};
+ const status=(text,canRetry=false)=>{label.textContent=text;retry.style.display=canRetry?'':'none'};
+ function remove(){if(widget!==null&&api){try{api.remove(widget)}catch{}widget=null}host.replaceChildren()}
+ async function mount(){
+  const seq=++epoch;clear();remove();status('جارٍ تحميل التحقق الأمني…');
+  try{
+   const loaded=await loadRmxTurnstile();if(!active||seq!==epoch)return;api=loaded;
+   const current=()=>active&&seq===epoch;
+   widget=api.render(host,{sitekey:rmxTurnstileKey,action,theme:'dark',language:'ar',size:host.clientWidth&&host.clientWidth<300?'compact':'flexible',appearance:'always','response-field':false,
+    callback(t){if(!current())return;if(typeof t!=='string'||!t||t.length>2048){clear();status('تعذر التحقق. أعد المحاولة.',true);return}value=t;issued=Date.now();status('تم التحقق الأمني.')},
+    'expired-callback'(){if(current()){clear();status('انتهت صلاحية التحقق. أعد المحاولة.',true)}},
+    'timeout-callback'(){if(current()){clear();status('انتهت مهلة التحقق. أعد المحاولة.',true)}},
+    'error-callback'(){if(current()){clear();status('تعذر التحقق الأمني. أعد المحاولة.',true)}return true}
+   });
+   if(widget==null)throw new Error('CAPTCHA_LOAD');
+  }catch{if(active&&seq===epoch){clear();remove();status('تعذر تحميل التحقق الأمني. تحقق من اتصالك وأعد المحاولة.',true)}}
+ }
+ retry.addEventListener('click',()=>{if(active)void mount()});void mount();
+ return {take(){if(!active||!value||Date.now()-issued>=290000){clear();if(active)status('أكمل التحقق الأمني أولًا أو أعد المحاولة.',true);throw new Error('CAPTCHA_REQUIRED')}const proof=value;clear();status('جارٍ إرسال التحقق…');return proof},renew(){if(active)void mount()},dispose(){active=false;++epoch;clear();remove()}};
+}
+
+let accountCaptcha=null;
+function disposeAccountCaptcha(){accountCaptcha?.dispose();accountCaptcha=null}
 const statuses={new:'جديدة',in_review:'قيد المراجعة',resolved:'تم الحل'};
 function el(tag,txt,cls){const node=document.createElement(tag);if(txt!==undefined)node.textContent=String(txt);if(cls)node.className=cls;return node}
 function msg(txt,err=false){note.textContent=txt;note.classList.toggle('bad',err)}
@@ -1348,7 +1396,7 @@ function btn(txt,fn,root=content){const b=el('button',txt,'action secondary rmx-
 function field(form,label,type,attrs={}){const l=el('label',label,'rmx-label');const inp=el(type==='textarea'?'textarea':'input');if(type!=='textarea')inp.type=type;Object.assign(inp,attrs);l.append(inp);form.append(l);return inp}
 function submit(form,txt,fn){const b=el('button',txt,'action rmx-btn');b.type='submit';form.append(b);form.addEventListener('submit',e=>{e.preventDefault();run(fn)})}
 function renderHeader(){q('rmxAccountButton').setAttribute('aria-label',user?'فتح حسابي':'إنشاء حساب أو تسجيل الدخول');q('rmxAdminButton').hidden=!admin;q('rmxAppearanceButton').hidden=false;if(!user){q('rmxRealBalance').textContent='ضيف';q('rmxStoreBalance').textContent='ضيف'}paintAppearance()}
-function reset(){clearPracticeRound();if(current)goHome();purchasePrompt?.(false);resetDaily();playerRoot=null;auditRoot=null;playerSearch='';playerPage=0;touchAt=0;touchGame='';token=null;user=null;admin=false;pending=null;expires=0;clearAppearance();renderHeader();content.replaceChildren()}
+function reset(){disposeAccountCaptcha();clearPracticeRound();if(current)goHome();purchasePrompt?.(false);resetDaily();playerRoot=null;auditRoot=null;playerSearch='';playerPage=0;touchAt=0;touchGame='';token=null;user=null;admin=false;pending=null;expires=0;clearAppearance();renderHeader();content.replaceChildren()}
 async function request(path,method='GET',body,auth=true){
  const headers={'apikey':key,'Accept':'application/json'};
  if(auth){if(!token||Date.now()>=expires){reset();throw Error('SESSION_EXPIRED')}headers.Authorization='Bearer '+token}
@@ -1434,16 +1482,17 @@ function factorList(){return (Array.isArray(user?.factors)?user.factors:[]).filt
 function validId(id){return typeof id==='string' && /^[0-9a-f-]{36}$/i.test(id)}
 async function reloadUser(){const nextUser=await request('/auth/v1/user');if(current&&user?.id!==nextUser?.id)goHome();user=nextUser;const state=await rpc('rmx_account_state');if(state!=='ok'){reset();throw Error(state==='suspended'?'ACCOUNT_SUSPENDED':'ACCOUNT_REVOKED')}admin=(await rpc('rmx_is_admin'))===true;renderHeader();await refreshAppearance();await balanceRead();void refreshHearts().catch(()=>{});void recordActivity(null,true)}
 async function balanceRead(){if(!user)return;const rows=await request('/rest/v1/rmx_wallets?select=points&user_id=eq.'+encodeURIComponent(user.id));realPoints=Array.isArray(rows)&&rows[0]&&Number.isSafeInteger(Number(rows[0].points))&&rows[0].points!==null?Number(rows[0].points):null;q('rmxRealBalance').textContent=royalOwner?'∞ نقطة':realPoints===null?'—':String(realPoints)+' نقطة';q('rmxStoreBalance').textContent=q('rmxRealBalance').textContent}
-function errorMessage(e){if(e.detail?.includes('Invalid reverse')||e.detail?.includes('Invalid puzzle move')||e.detail?.includes('Invalid answer'))return 'هذه الحركة غير مسموحة. لم يُخصم قلب.';if(e.detail?.includes('Challenge expired or invalid'))return 'انتهى هذا التحدي أو تغير اليوم. ارجع إلى قائمة التحديات.';if(e.detail?.includes('Confirmed account required'))return 'أكّد بريدك الإلكتروني أولًا.';if(e.detail?.includes('Invalid move')||e.detail?.includes('Cell occupied')||e.detail?.includes('Invalid route'))return 'محاولة غير صالحة. حدّث التحدي وحاول مجددًا.';if(e.message==='ACCOUNT_SUSPENDED')return blockMessage('suspended');if(e.message==='ACCOUNT_REVOKED'||e.detail?.includes('RMX_ACCOUNT_BLOCKED'))return 'حساب RMX محظور أو انتهت جلسته. سجّل الدخول أو تواصل مع الدعم.';if(e.detail?.includes('Owner MFA required'))return 'تحتاج إلى تسجيل الدخول بحساب المالك والتحقق من المصادقة الثنائية.';if(e.detail?.includes('Invalid balance'))return 'لا يمكن خصم نقاط أكثر من رصيد اللاعب أو تجاوز الحد المسموح.';if(e.detail?.includes('Wallet unavailable'))return 'لم تُنشأ محفظة الحساب بعد. تواصل مع الدعم.';if(e.message==='SESSION_EXPIRED')return 'انتهت الجلسة. سجّل الدخول مجددًا.';if(e.message==='NETWORK')return 'تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.';if(e.status===429||e.detail?.includes('Complaint limit'))return 'وصلت إلى حد المحاولات. انتظر قليلًا ثم حاول مجددًا.';if(e.detail?.includes('Not enough points'))return 'رصيدك غير كافٍ للشراء.';if(e.detail?.includes('Price changed'))return 'تغيّر سعر المنتج. أعد تحديث المتجر ثم حاول مجددًا.';if(e.message==='invalid_credentials')return 'البريد أو كلمة المرور غير صحيحة.';if(e.message==='email_not_confirmed')return 'يرجى تأكيد بريدك الإلكتروني.';if(e.message==='signup_disabled')return 'إنشاء الحسابات غير متاح الآن.';if(e.message==='email_address_not_authorized'||e.message==='over_email_send_rate_limit'||e.message==='unexpected_failure')return 'تعذر إرسال رسالة التأكيد الآن. جرّب لاحقًا أو تواصل مع الدعم.';if(e.message==='weak_password')return 'كلمة المرور لا تستوفي متطلبات الحماية.';return 'تعذرت العملية. تأكد من البيانات، أو تواصل مع الدعم إذا استمر الخطأ.'}
+function errorMessage(e){if(e.message==='CAPTCHA_REQUIRED')return 'أكمل التحقق الأمني قبل إرسال الطلب.';if(['captcha_failed','captcha_required'].includes(e.message))return 'لم ينجح التحقق الأمني. أعد المحاولة.';if(e.detail?.includes('Invalid reverse')||e.detail?.includes('Invalid puzzle move')||e.detail?.includes('Invalid answer'))return 'هذه الحركة غير مسموحة. لم يُخصم قلب.';if(e.detail?.includes('Challenge expired or invalid'))return 'انتهى هذا التحدي أو تغير اليوم. ارجع إلى قائمة التحديات.';if(e.detail?.includes('Confirmed account required'))return 'أكّد بريدك الإلكتروني أولًا.';if(e.detail?.includes('Invalid move')||e.detail?.includes('Cell occupied')||e.detail?.includes('Invalid route'))return 'محاولة غير صالحة. حدّث التحدي وحاول مجددًا.';if(e.message==='ACCOUNT_SUSPENDED')return blockMessage('suspended');if(e.message==='ACCOUNT_REVOKED'||e.detail?.includes('RMX_ACCOUNT_BLOCKED'))return 'حساب RMX محظور أو انتهت جلسته. سجّل الدخول أو تواصل مع الدعم.';if(e.detail?.includes('Owner MFA required'))return 'تحتاج إلى تسجيل الدخول بحساب المالك والتحقق من المصادقة الثنائية.';if(e.detail?.includes('Invalid balance'))return 'لا يمكن خصم نقاط أكثر من رصيد اللاعب أو تجاوز الحد المسموح.';if(e.detail?.includes('Wallet unavailable'))return 'لم تُنشأ محفظة الحساب بعد. تواصل مع الدعم.';if(e.message==='SESSION_EXPIRED')return 'انتهت الجلسة. سجّل الدخول مجددًا.';if(e.message==='NETWORK')return 'تعذر الاتصال بالخادم. تحقق من الإنترنت ثم أعد المحاولة.';if(e.status===429||e.detail?.includes('Complaint limit'))return 'وصلت إلى حد المحاولات. انتظر قليلًا ثم حاول مجددًا.';if(e.detail?.includes('Not enough points'))return 'رصيدك غير كافٍ للشراء.';if(e.detail?.includes('Price changed'))return 'تغيّر سعر المنتج. أعد تحديث المتجر ثم حاول مجددًا.';if(e.message==='invalid_credentials')return 'البريد أو كلمة المرور غير صحيحة.';if(e.message==='email_not_confirmed')return 'يرجى تأكيد بريدك الإلكتروني.';if(e.message==='signup_disabled')return 'إنشاء الحسابات غير متاح الآن.';if(e.message==='email_address_not_authorized'||e.message==='over_email_send_rate_limit'||e.message==='unexpected_failure')return 'تعذر إرسال رسالة التأكيد الآن. جرّب لاحقًا أو تواصل مع الدعم.';if(e.message==='weak_password')return 'كلمة المرور لا تستوفي متطلبات الحماية.';return 'تعذرت العملية. تأكد من البيانات، أو تواصل مع الدعم إذا استمر الخطأ.'}
 async function run(fn){if(busy)return;busy=true;msg('');q('rmxBusy').hidden=false;try{await fn()}catch(e){if(e.message==='SESSION_EXPIRED'||e.message==='ACCOUNT_REVOKED'||e.message==='ACCOUNT_SUSPENDED'||e.detail?.includes('RMX_ACCOUNT_BLOCKED')){reset();render('account')}msg(errorMessage(e),true)}finally{busy=false;q('rmxBusy').hidden=true}}
 function open(v){if(busy)return;if(v==='shop'){royalAffordable=false;royalCategory='frame';royalPortrait='all';royalSearch='';royalRarity='all';royalLimit=12}if(v==='appearance'){vaultMode='all';royalCategory='all';royalPortrait='all';royalSearch='';royalRarity='all';royalLimit=12}modal.showModal();render(v);if(user&&v==='daily')run(loadDaily);else if(user&&['account','appearance','shop'].includes(v))run(async()=>{await refreshAppearance();await balanceRead();if(view===v&&modal.open)render(v)})}
-function render(v){stopReflex();view=v;modal.dataset.page=v;content.replaceChildren();msg('');q('rmxTitle').textContent=({account:'حساب RMX',daily:'التحديات اليومية',challenge:'التحدي اليومي',help:'المساعدة',complaints:'الشكاوى والبلاغات',shop:'متجر RMX',signup:'إنشاء حساب',appearance:'خزانتي',players:'إدارة اللاعبين',audit:'سجل الإدارة',ownerSet:'مظاهر المالك الحصرية',detail:'معاينة التصميم',legacy:'متجر النسخة السابقة',legacyAppearance:'مظاهر النسخة السابقة',admin:'لوحة الإدارة'})[v]||'RMX';content.scrollTop=0;const full=['shop','appearance','detail'].includes(v);q('rmxClose').textContent=full?'‹':'×';q('rmxClose').setAttribute('aria-label',full?'رجوع':'إغلاق');for(const [id,active] of [['rmxStoreShop',v==='shop'||v==='detail'&&royalOrigin==='shop'],['rmxStoreOwned',v==='appearance'||v==='detail'&&royalOrigin==='appearance']]){q(id).classList.toggle('active',active);q(id).setAttribute('aria-current',active?'page':'false')}if(v==='account')account();else if(v==='signup')signup();else if(v==='help')help();else if(v==='complaints')complaints();else if(v==='shop')shop();else if(v==='appearance')appearance();else if(v==='detail')detail();else if(v==='legacy')legacyShop();else if(v==='legacyAppearance')legacyAppearance();else if(v==='admin')ownerPanel();else if(v==='players')players();else if(v==='audit')audit();else if(v==='ownerSet')ownerSet();else if(v==='daily')dailyView();else if(v==='challenge')challengeView()}
+function render(v){disposeAccountCaptcha();stopReflex();view=v;modal.dataset.page=v;content.replaceChildren();msg('');q('rmxTitle').textContent=({account:'حساب RMX',daily:'التحديات اليومية',challenge:'التحدي اليومي',help:'المساعدة',complaints:'الشكاوى والبلاغات',shop:'متجر RMX',signup:'إنشاء حساب',appearance:'خزانتي',players:'إدارة اللاعبين',audit:'سجل الإدارة',ownerSet:'مظاهر المالك الحصرية',detail:'معاينة التصميم',legacy:'متجر النسخة السابقة',legacyAppearance:'مظاهر النسخة السابقة',admin:'لوحة الإدارة'})[v]||'RMX';content.scrollTop=0;const full=['shop','appearance','detail'].includes(v);q('rmxClose').textContent=full?'‹':'×';q('rmxClose').setAttribute('aria-label',full?'رجوع':'إغلاق');for(const [id,active] of [['rmxStoreShop',v==='shop'||v==='detail'&&royalOrigin==='shop'],['rmxStoreOwned',v==='appearance'||v==='detail'&&royalOrigin==='appearance']]){q(id).classList.toggle('active',active);q(id).setAttribute('aria-current',active?'page':'false')}if(v==='account')account();else if(v==='signup')signup();else if(v==='help')help();else if(v==='complaints')complaints();else if(v==='shop')shop();else if(v==='appearance')appearance();else if(v==='detail')detail();else if(v==='legacy')legacyShop();else if(v==='legacyAppearance')legacyAppearance();else if(v==='admin')ownerPanel();else if(v==='players')players();else if(v==='audit')audit();else if(v==='ownerSet')ownerSet();else if(v==='daily')dailyView();else if(v==='challenge')challengeView()}
 function loginRequired(){add('سجّل الدخول بحسابك لاستخدام هذه الخدمة.');btn('تسجيل الدخول',()=>render('account'))}
 function account(){
  if(!user){
   const intro=el('div',undefined,'rmx-account-intro'),avatar=el('div',undefined,'rmx-avatar');avatar.append(el('span',undefined,'rmx-guest-avatar'));intro.append(avatar);content.append(intro);add('سجّل الدخول إلى حساب RMX.');
   const f=el('form');content.append(f);const email=field(f,'البريد الإلكتروني','email',{required:true,autocomplete:'username',maxLength:254,dir:'ltr'}),pass=field(f,'كلمة المرور','password',{required:true,autocomplete:'current-password',maxLength:256,dir:'ltr'});
-  submit(f,'تسجيل الدخول',async()=>{const p=pass.value;if(!p||!p.trim()){msg('أدخل كلمة المرور أولًا.',true);pass.focus?.();return}pass.value='';clearGoogleVerifier();let data=await request('/auth/v1/token?grant_type=password','POST',{email:email.value.trim(),password:p},false);acceptSession(data);try{await reloadUser()}catch(e){reset();throw e}render('account');msg('تم تسجيل الدخول.')});
+  const captcha=accountCaptcha=createRmxCaptcha(f,'login');
+  submit(f,'تسجيل الدخول',async()=>{const p=pass.value;if(!p||!p.trim()){msg('أدخل كلمة المرور أولًا.',true);pass.focus?.();return}const proof=captcha.take();pass.value='';clearGoogleVerifier();try{let data=await request('/auth/v1/token?grant_type=password','POST',{email:email.value.trim(),password:p,gotrue_meta_security:{captcha_token:proof}},false);acceptSession(data);try{await reloadUser()}catch(e){reset();throw e}render('account');msg('تم تسجيل الدخول.')}finally{captcha.renew()}});
   googleButton();
   const recover=el('a','نسيت كلمة المرور؟','rmx-recover-link');recover.href='https://rashad226600-code.github.io/rmx-games/rmx-reset-password.html';recover.rel='noreferrer';content.append(recover);btn('ليس لديك حساب؟ إنشاء حساب',()=>render('signup'));add('نسجل آخر دخول ونشاط داخل RMX للحسابات المسجلة. لا نتتبع نشاطك خارج اللعبة.','rmx-muted');
   return;
@@ -1467,15 +1516,18 @@ function signup(){
  const f=el('form');content.append(f);
  const email=field(f,'البريد الإلكتروني','email',{required:true,autocomplete:'email',maxLength:254,dir:'ltr'}),pass=field(f,'كلمة المرور','password',{required:true,autocomplete:'new-password',minLength:15,maxLength:256,dir:'ltr'}),again=field(f,'تأكيد كلمة المرور','password',{required:true,autocomplete:'new-password',minLength:15,maxLength:256,dir:'ltr'});
  add('15 خانة على الأقل، مع أحرف إنجليزية صغيرة وكبيرة ورقم ورمز.','rmx-muted');
+ const captcha=accountCaptcha=createRmxCaptcha(f,'signup');
  submit(f,'إنشاء الحساب',async()=>{
-  const p=pass.value,c=again.value;pass.value=again.value='';
+  const p=pass.value,c=again.value;
   if(p!==c){msg('كلمتا المرور غير متطابقتين.',true);return}
   if(p.length<15||new TextEncoder().encode(p).length>72||!/[a-z]/.test(p)||!/[A-Z]/.test(p)||!/[0-9]/.test(p)||!/[!-/:-@[-`{-~]/.test(p)){msg('اختر كلمة مرور تستوفي المتطلبات.',true);return}
   const redirect='https://rashad226600-code.github.io/rmx-games/';
-  const data=await request('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect),'POST',{email:email.value.trim(),password:p},false);
+  const proof=captcha.take();pass.value=again.value='';
+  try{const data=await request('/auth/v1/signup?redirect_to='+encodeURIComponent(redirect),'POST',{email:email.value.trim(),password:p,gotrue_meta_security:{captcha_token:proof}},false);
   render('account');
   if(data?.access_token){msg('تمت معالجة طلب التسجيل. إذا لم تصلك رسالة تأكيد، راجع إعدادات تأكيد البريد مع الدعم.',true);return}
   msg('إذا كان البريد مؤهلًا للتسجيل، ستصلك رسالة تأكيد. افتح الرابط ثم سجّل الدخول.');
+  }finally{captcha.renew()}
  });
  googleButton();
  btn('لدي حساب بالفعل — تسجيل الدخول',()=>render('account'));
@@ -1812,7 +1864,7 @@ q('rmxStoreAccount').onclick=()=>{if(!busy)render('account')};
 q('rmxClose').onclick=()=>{if(!busy){if(view==='detail')render(royalOrigin);else if(['players','audit','ownerSet'].includes(view))render('admin');else if(view==='challenge')run(async()=>{render('daily');await loadDaily()});else if(view==='signup')render('account');else modal.close()}};
 
 modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
-modal.addEventListener('close',()=>{stopReflex();content.replaceChildren();msg('')});
+modal.addEventListener('close',()=>{disposeAccountCaptcha();stopReflex();content.replaceChildren();msg('')});
 setInterval(()=>{if(user&&Date.now()>=expires){reset();if(modal.open){render('account');msg('انتهت الجلسة. سجّل الدخول مجددًا.')}}else if(user){updateExpiration();heartTick()}},1000);
 renderHeader();paintHearts();
 if(!handleGoogleCallback())try{const hash=window.location?.hash||'';if(/(?:^#|&)(?:access_token|refresh_token|error|error_code)=/.test(hash)){const failed=/(?:^#|&)(?:error|error_code)=/.test(hash);window.history.replaceState(null,'',window.location.pathname+window.location.search);open('account');msg(failed?'تعذر تأكيد البريد. حاول مجددًا أو تواصل مع الدعم.':'يمكنك الآن تسجيل الدخول بعد تأكيد بريدك.',failed)}}catch{}
