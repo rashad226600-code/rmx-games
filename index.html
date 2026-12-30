@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WigI5ilG368Lk7cA3IVdZCqgJ4adZemOyp/bsB4l7c0=' 'sha256-Vb+QxBwnPRoQ2OQscq/ZOswxZce9Yn1uN27tRz9nV6c='; media-src data:; style-src 'unsafe-inline'; img-src data:; connect-src https://tdnwrmxpozmzawzkowco.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'; font-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WigI5ilG368Lk7cA3IVdZCqgJ4adZemOyp/bsB4l7c0=' 'sha256-fz6HQT8dO/2lPjxq+jEpdLp5CoTvtwdEg93/QX1md4o='; media-src data:; style-src 'unsafe-inline'; img-src data:; connect-src https://tdnwrmxpozmzawzkowco.supabase.co; base-uri 'none'; object-src 'none'; form-action 'none'; font-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d12">
@@ -611,7 +611,7 @@ body[data-rmx-board-theme=emerald] #game .xo .cell.o{color:#e9d67f;text-shadow:0
 <div class="game-head"><h1 id="gameTitle"></h1><button class="back" id="back">كل الألعاب</button></div>
 <div class="rmx-game-bar"><div class="rmx-mini-player" id="rmxGamePlayer"><strong>ضيف RMX</strong></div><div class="rmx-game-record"><small id="rmxTrainingLabel">أفضل تدريب</small><strong id="rmxTrainingRecord">—</strong></div><div class="wallet-pill" aria-label="نقاط التدريب المحلية">🎮 <strong id="walletBalance">0</strong> تدريب</div></div><div class="game-layout"><section id="stage" class="stage" aria-label="منطقة اللعب"></section></div>
 </section>
-</main><footer class="rmx-royal-footer">© 2026 RMX Games · 3.9.6 Royal Edition</footer></div>
+</main><footer class="rmx-royal-footer">© 2026 RMX Games · 3.9.7 Royal Edition</footer></div>
 <dialog id="rmxHeartDialog" dir="rtl" aria-labelledby="rmxHeartTitle"><h2 id="rmxHeartTitle">المحاولات اليومية</h2><div class="rmx-heart-modal-count"><span class="rmx-heart-symbol" aria-hidden="true">♥</span><strong id="rmxHeartModalCount">— / 5</strong></div><p id="rmxHeartModalLabel">تتجدد المحاولات خلال</p><strong id="rmxHeartTimer" dir="ltr">—</strong><p class="rmx-heart-explain">للحسابات المسجّلة: خمس محاولات مشتركة لجميع الألعاب والتحديات اليومية. تتجدد بالكامل بعد 24 ساعة من أول خسارة. تدريب الضيف مجاني دون مكافآت الحساب.</p><button type="button" id="rmxHeartClose" class="action secondary rmx-btn">إغلاق</button></dialog><dialog id="rmxPurchaseConfirm" aria-labelledby="rmxPurchaseTitle" dir="rtl"><h2 id="rmxPurchaseTitle">تأكيد عملية الشراء</h2><div id="rmxPurchaseContent"></div></dialog><dialog id="rmxChooser" aria-labelledby="chooserTitle"><div class="chooser-inner"><div class="chooser-head"><h2 id="chooserTitle"></h2><button type="button" id="chooserClose" class="chooser-close" aria-label="إغلاق القائمة">×</button></div><div class="chooser-list" id="chooserList"></div></div></dialog>
 <dialog id="rmxAccountDialog" aria-labelledby="rmxTitle"><div class="rmx-modal-head"><h2 id="rmxTitle"></h2><div class="rmx-store-head-brand" aria-hidden="true">RMX<small>GAMES</small></div><div class="rmx-store-head-balance"><span class="rmx-token" aria-hidden="true">★</span><strong id="rmxStoreBalance">ضيف</strong></div><button type="button" aria-label="إغلاق" id="rmxClose">×</button></div><div id="rmxContent"></div><p id="rmxBusy" class="rmx-muted" hidden>جارٍ الاتصال…</p><p id="rmxNote" role="status" aria-live="polite"></p><nav class="rmx-bottom-nav" id="rmxStoreNav" aria-label="التنقل في المتجر"><button type="button" id="rmxStoreHome"><span class="rmx-nav-icon" aria-hidden="true">⌂</span><span>الرئيسية</span></button><button type="button" id="rmxStoreShop" class="active" aria-current="page"><span class="rmx-nav-icon rmx-cart-icon" aria-hidden="true">🛒</span><span>المتجر</span></button><button type="button" id="rmxStoreOwned"><span class="rmx-nav-icon rmx-vault-icon" aria-hidden="true"></span><span>خزانتي</span></button><button type="button" id="rmxStoreAccount"><span class="rmx-nav-icon" aria-hidden="true">♙</span><span>حسابي</span></button></nav></dialog>
 <dialog id="rmxSoundDialog" aria-labelledby="rmxSoundTitle"><div class="game-head"><h2 id="rmxSoundTitle">إعدادات الصوت</h2><button class="back" id="rmxSoundClose" aria-label="إغلاق">×</button></div><label class="rmx-sound-row">موسيقى الألعاب<input type="checkbox" id="rmxMusicEnabled"></label><label class="rmx-sound-volume">مستوى الموسيقى<input type="range" id="rmxMusicVolume" min="0" max="100"></label><label class="rmx-sound-row">المؤثرات الصوتية<input type="checkbox" id="rmxEffectsEnabled"></label><label class="rmx-sound-volume">مستوى المؤثرات<input type="range" id="rmxEffectsVolume" min="0" max="100"></label><p id="rmxSoundStatus" role="status" class="status"></p></dialog>
@@ -1363,6 +1363,73 @@ async function request(path,method='GET',body,auth=true){
 }
 const rpc=(name,args={})=>request('/rest/v1/rpc/'+name,'POST',args);
 function acceptSession(data){if(!data||typeof data.access_token!=='string')throw Error('REQUEST_FAILED');token=data.access_token;expires=Date.now()+Math.max(1,(Number(data.expires_in)||3600)-15)*1000}
+
+// Google sign-in: authorization code + S256 PKCE. Only the short-lived verifier
+// is stored in this tab's sessionStorage; access tokens stay in memory.
+const googleRedirect='https://rashad226600-code.github.io/rmx-games/';
+const googleVerifierKey='rmx.oauth.google.pkce.v1';
+const googleTTL=15*60*1000;
+function clearGoogleVerifier(){try{window.sessionStorage.removeItem(googleVerifierKey)}catch{}}
+function takeGoogleVerifier(){
+ try{
+  const raw=window.sessionStorage.getItem(googleVerifierKey);
+  window.sessionStorage.removeItem(googleVerifierKey);
+  const r=JSON.parse(raw||'null');
+  const age=Date.now()-r?.created;
+  return r&&typeof r.verifier==='string'&&/^[0-9a-f]{64}$/.test(r.verifier)&&Number.isFinite(age)&&age>=0&&age<=googleTTL?r.verifier:null;
+ }catch{return null}
+}
+function hasGoogleVerifier(){try{return !!window.sessionStorage.getItem(googleVerifierKey)}catch{return false}}
+async function startGoogle(){
+ if(user)return;
+ if(!window.crypto?.subtle||!window.crypto?.getRandomValues){msg('يتطلب الدخول بواسطة Google متصفحًا حديثًا واتصال HTTPS.',true);return}
+ try{
+  const verifier=Array.from(window.crypto.getRandomValues(new Uint8Array(32)),v=>v.toString(16).padStart(2,'0')).join('');
+  const digest=await window.crypto.subtle.digest('SHA-256',new TextEncoder().encode(verifier));
+  const challenge=btoa(String.fromCharCode(...new Uint8Array(digest))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  window.sessionStorage.setItem(googleVerifierKey,JSON.stringify({verifier,created:Date.now()}));
+  const url=new URL(origin+'/auth/v1/authorize');
+  url.searchParams.set('provider','google');url.searchParams.set('redirect_to',googleRedirect);
+  url.searchParams.set('code_challenge',challenge);url.searchParams.set('code_challenge_method','s256');
+  url.searchParams.set('prompt','select_account');
+  window.location.assign(url.href);
+ }catch{clearGoogleVerifier();msg('تعذر بدء تسجيل الدخول بواسطة Google. جرّب Chrome أو أعد المحاولة.',true)}
+}
+function googleButton(){
+ const b=btn('متابعة باستخدام Google',startGoogle);
+ b.classList.add('rmx-google-login');
+ add('يمكنك استخدام حساب Google نفسه المرتبط ببريد حساب RMX المؤكّد.','rmx-muted');
+}
+function handleGoogleCallback(){
+ let url;
+ try{url=new URL(window.location.href)}catch{return false}
+ const p=url.searchParams,h=new URLSearchParams(url.hash.slice(1)),googlePending=hasGoogleVerifier();
+ const codePresent=p.has('code'),queryError=p.has('error')||p.has('error_code')||p.has('error_description');
+ const hashAuth=['access_token','refresh_token','error','error_code','error_description'].some(k=>h.has(k));
+ if(!codePresent&&!queryError&&!(googlePending&&hashAuth))return false;
+ const verifier=takeGoogleVerifier(),code=p.get('code');
+ // Strip auth codes/errors before exchanging them. Never display raw provider errors.
+ try{window.history.replaceState(null,'',url.pathname)}catch{clearGoogleVerifier();open('account');msg('تعذر إكمال تسجيل الدخول بأمان. أعد فتح الصفحة وحاول مجددًا.',true);return true}
+ open('account');
+ if(queryError||hashAuth||!verifier||p.getAll('code').length!==1||!code||code.length>512||!/^[A-Za-z0-9._~-]+$/.test(code)){
+  msg('لم يكتمل تسجيل الدخول بواسطة Google أو انتهت المحاولة. اضغط زر Google وحاول مجددًا.',true);return true
+ }
+ void run(async()=>{
+  try{
+   const data=await request('/auth/v1/token?grant_type=pkce','POST',{auth_code:code,code_verifier:verifier},false);
+   acceptSession(data);
+   await reloadUser();
+   render('account');msg('تم تسجيل الدخول بحساب Google.');
+  }catch(e){
+   // The account state, wallet, and admin rights are loaded from the server.
+   reset();render('account');
+   if(['ACCOUNT_REVOKED','ACCOUNT_SUSPENDED','SESSION_EXPIRED','NETWORK'].includes(e.message)||e.status===429)msg(errorMessage(e),true);
+   else msg('تعذر إكمال تسجيل الدخول بواسطة Google. أعد المحاولة أو تواصل مع الدعم.',true)
+  }
+ });
+ return true;
+}
+
 function factorList(){return (Array.isArray(user?.factors)?user.factors:[]).filter(f=>f.factor_type==='totp')}
 function validId(id){return typeof id==='string' && /^[0-9a-f-]{36}$/i.test(id)}
 async function reloadUser(){const nextUser=await request('/auth/v1/user');if(current&&user?.id!==nextUser?.id)goHome();user=nextUser;const state=await rpc('rmx_account_state');if(state!=='ok'){reset();throw Error(state==='suspended'?'ACCOUNT_SUSPENDED':'ACCOUNT_REVOKED')}admin=(await rpc('rmx_is_admin'))===true;renderHeader();await refreshAppearance();await balanceRead();void refreshHearts().catch(()=>{});void recordActivity(null,true)}
@@ -1376,7 +1443,8 @@ function account(){
  if(!user){
   const intro=el('div',undefined,'rmx-account-intro'),avatar=el('div',undefined,'rmx-avatar');avatar.append(el('span',undefined,'rmx-guest-avatar'));intro.append(avatar);content.append(intro);add('سجّل الدخول إلى حساب RMX.');
   const f=el('form');content.append(f);const email=field(f,'البريد الإلكتروني','email',{required:true,autocomplete:'username',maxLength:254,dir:'ltr'}),pass=field(f,'كلمة المرور','password',{required:true,autocomplete:'current-password',maxLength:256,dir:'ltr'});
-  submit(f,'تسجيل الدخول',async()=>{const p=pass.value;if(!p||!p.trim()){msg('أدخل كلمة المرور أولًا.',true);pass.focus?.();return}pass.value='';let data=await request('/auth/v1/token?grant_type=password','POST',{email:email.value.trim(),password:p},false);acceptSession(data);try{await reloadUser()}catch(e){reset();throw e}render('account');msg('تم تسجيل الدخول.')});
+  submit(f,'تسجيل الدخول',async()=>{const p=pass.value;if(!p||!p.trim()){msg('أدخل كلمة المرور أولًا.',true);pass.focus?.();return}pass.value='';clearGoogleVerifier();let data=await request('/auth/v1/token?grant_type=password','POST',{email:email.value.trim(),password:p},false);acceptSession(data);try{await reloadUser()}catch(e){reset();throw e}render('account');msg('تم تسجيل الدخول.')});
+  googleButton();
   const recover=el('a','نسيت كلمة المرور؟','rmx-recover-link');recover.href='https://rashad226600-code.github.io/rmx-games/rmx-reset-password.html';recover.rel='noreferrer';content.append(recover);btn('ليس لديك حساب؟ إنشاء حساب',()=>render('signup'));add('نسجل آخر دخول ونشاط داخل RMX للحسابات المسجلة. لا نتتبع نشاطك خارج اللعبة.','rmx-muted');
   return;
  }
@@ -1391,7 +1459,7 @@ function account(){
  else{const unfinished=factorList().find(f=>f.status==='unverified');if(unfinished&&validId(unfinished.id))btn('إلغاء إعداد سابق غير مكتمل',async()=>{await request('/auth/v1/factors/'+unfinished.id,'DELETE');await reloadUser();render('account')});
  btn('تفعيل المصادقة الثنائية',async()=>{const data=await request('/auth/v1/factors','POST',{factor_type:'totp',friendly_name:'RMX Games '+Date.now()});if(!validId(data?.id)||typeof data?.totp?.secret!=='string')throw Error('REQUEST_FAILED');pending={id:data.id,secret:data.totp.secret};render('account')})}
  if(admin)btn('فتح لوحة الإدارة',()=>render('admin'));if(royalOwner)btn('مظاهر المالك الحصرية',()=>render('ownerSet'));
- btn('تسجيل الخروج',async()=>{try{await request('/auth/v1/logout?scope=local','POST')}finally{reset();render('account')}});
+ btn('تسجيل الخروج',async()=>{try{await request('/auth/v1/logout?scope=local','POST')}finally{clearGoogleVerifier();reset();render('account')}});
 }
 function signup(){
  if(user){render('account');return}
@@ -1409,6 +1477,7 @@ function signup(){
   if(data?.access_token){msg('تمت معالجة طلب التسجيل. إذا لم تصلك رسالة تأكيد، راجع إعدادات تأكيد البريد مع الدعم.',true);return}
   msg('إذا كان البريد مؤهلًا للتسجيل، ستصلك رسالة تأكيد. افتح الرابط ثم سجّل الدخول.');
  });
+ googleButton();
  btn('لدي حساب بالفعل — تسجيل الدخول',()=>render('account'));
 }
 function verifyForm(id){if(!validId(id))return;const f=el('form');content.append(f);const code=field(f,'رمز تطبيق المصادقة (6 أرقام)','text',{required:true,inputMode:'numeric',pattern:'[0-9]{6}',maxLength:6,autocomplete:'one-time-code',dir:'ltr'});submit(f,'تحقق من الرمز',async()=>{const c=code.value;code.value='';const challenge=await request('/auth/v1/factors/'+id+'/challenge','POST',{});const data=await request('/auth/v1/factors/'+id+'/verify','POST',{challenge_id:challenge.id,code:c});acceptSession(data);pending=null;await reloadUser();render('account');msg('تم التحقق من الرمز.')})}
@@ -1746,6 +1815,6 @@ modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 modal.addEventListener('close',()=>{stopReflex();content.replaceChildren();msg('')});
 setInterval(()=>{if(user&&Date.now()>=expires){reset();if(modal.open){render('account');msg('انتهت الجلسة. سجّل الدخول مجددًا.')}}else if(user){updateExpiration();heartTick()}},1000);
 renderHeader();paintHearts();
-try{const hash=window.location?.hash||'';if(/(?:^#|&)(?:access_token|refresh_token|error|error_code)=/.test(hash)){const failed=/(?:^#|&)(?:error|error_code)=/.test(hash);window.history.replaceState(null,'',window.location.pathname+window.location.search);open('account');msg(failed?'تعذر تأكيد البريد. حاول مجددًا أو تواصل مع الدعم.':'يمكنك الآن تسجيل الدخول بعد تأكيد بريدك.',failed)}}catch{}
+if(!handleGoogleCallback())try{const hash=window.location?.hash||'';if(/(?:^#|&)(?:access_token|refresh_token|error|error_code)=/.test(hash)){const failed=/(?:^#|&)(?:error|error_code)=/.test(hash);window.history.replaceState(null,'',window.location.pathname+window.location.search);open('account');msg(failed?'تعذر تأكيد البريد. حاول مجددًا أو تواصل مع الدعم.':'يمكنك الآن تسجيل الدخول بعد تأكيد بريدك.',failed)}}catch{}
 })();
 </script></body></html>
